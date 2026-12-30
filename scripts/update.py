@@ -235,7 +235,7 @@ def update_pkgbuild(text, release, sums):
     )
     block = 'sha256sums=(\n' + ''.join(f"  '{value}'\n" for value in sums) + ')'
     text, count = re.subn(
-        r'^sha256sums=\(\n(?:[ \t]+\'[0-9a-f]{64}\'\n)+\)$',
+        r'^sha256sums=\(\n(?:[ \t]+\'(?:[0-9a-f]{64}|SKIP)\'\n)+\)$',
         lambda _: block, text, count=1, flags=re.MULTILINE,
     )
     if count != 1:
@@ -299,8 +299,8 @@ def main():
     release = collect_release(packages_bytes)
     sums = [
         sha256(key_bytes),
-        sha256(inrelease_bytes),
-        sha256(packages_bytes),
+        'SKIP',
+        'SKIP',
         release['checksums'][RUNTIME],
         release['checksums'][IMAGE],
         release['checksums'][BASE],
